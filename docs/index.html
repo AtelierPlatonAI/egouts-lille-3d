@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Égouts de Lille en 3D</title>
+  <meta name="description" content="Le réseau d'assainissement de la Métropole Européenne de Lille en 3D, sous la chaussée. Profondeurs estimées à partir des données ouvertes MEL et IGN.">
+  <meta name="theme-color" content="#070C16">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/fonts/ibm-plex-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage" class="stage">
+    <canvas id="view" class="view" aria-label="Vue 3D du réseau d'assainissement"></canvas>
+    <div id="labels" class="labels" aria-hidden="true"></div>
+    <div id="video-layer" class="video-layer" hidden></div>
+  </div>
+
+  <div id="ui" class="ui">
+    <header class="brand">
+      <h1 class="brand-title">Égouts de Lille <span>en 3D</span></h1>
+      <p class="brand-sub" id="brand-sub">Le réseau d'assainissement de la métropole, sous la chaussée.</p>
+      <p class="brand-stats" id="brand-stats" hidden></p>
+    </header>
+
+    <div class="top-right">
+      <button type="button" class="icon-btn" id="about-btn" aria-haspopup="dialog" aria-controls="about">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25"/><path d="M10 9v5"/><circle cx="10" cy="6.2" r="0.6" class="fill"/></svg>
+        <span>À propos</span>
+      </button>
+    </div>
+
+    <section class="dock panel" aria-label="Choisir un lieu">
+      <form id="search" class="search" role="search" autocomplete="off">
+        <label class="sr-only" for="search-input">Adresse dans la métropole lilloise</label>
+        <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17"/></svg>
+        <input id="search-input" type="search" inputmode="search" enterkeyhint="search"
+               placeholder="Une adresse dans la métropole" aria-autocomplete="list" aria-controls="results" aria-expanded="false">
+        <ul id="results" class="results" role="listbox" hidden></ul>
+      </form>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="locate">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5"/><circle cx="10" cy="10" r="1.6" class="fill"/><path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3"/></svg>
+          Me localiser
+        </button>
+        <button type="button" class="btn" id="example">Exemple : rue du Ballon</button>
+      </div>
+    </section>
+
+    <div class="legend" id="legend" role="group" aria-label="Types de réseau (cliquer pour masquer ou afficher)">
+      <button type="button" class="chip" data-type="U" aria-pressed="true"><i></i>Unitaire</button>
+      <button type="button" class="chip" data-type="EU" aria-pressed="true"><i></i>Eaux usées</button>
+      <button type="button" class="chip" data-type="EP" aria-pressed="true"><i></i>Eaux pluviales</button>
+    </div>
+
+    <div class="scale" id="scale" aria-hidden="true">
+      <button type="button" class="compass" id="compass" tabindex="-1" title="Remettre le nord en haut">
+        <svg viewBox="0 0 24 24"><path d="M12 3 15 12H9Z" class="fill"/><path d="M12 21 9 12h6Z"/><text x="12" y="2.6">N</text></svg>
+      </button>
+      <div class="scale-bar"><span id="scale-label">100 m</span><i id="scale-line"></i></div>
+    </div>
+
+    <aside id="card" class="card panel" hidden aria-live="polite"></aside>
+
+    <p class="banner" id="banner">Profondeurs estimées. Ne remplace pas les plans du gestionnaire ni la DT-DICT.</p>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <dialog id="about" class="about panel" aria-labelledby="about-title"></dialog>
+
+  <div id="fatal" class="fatal" hidden role="alert"></div>
+
+  <noscript><p class="fatal">Cette page a besoin de JavaScript et de WebGL pour afficher le réseau en 3D.</p></noscript>
+
+  <script type="module" src="app/main.js"></script>
+</body>
+</html>

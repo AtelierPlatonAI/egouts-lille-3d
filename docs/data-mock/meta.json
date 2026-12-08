@@ -1,0 +1,81 @@
+{
+  "origin": [
+    704000,
+    7059000
+  ],
+  "tile_size": 500,
+  "generated": "2026-12-08T21:16:50.048Z",
+  "mock": true,
+  "counts": {
+    "pipes": 202535,
+    "nodes": 1596,
+    "by_type": {
+      "U": 112072,
+      "EU": 31819,
+      "EP": 58644
+    }
+  },
+  "length_km": {
+    "total": 5143.84,
+    "U": 2949.52,
+    "EU": 915.74,
+    "EP": 1278.58
+  },
+  "depth_stats": {
+    "median": 2.01,
+    "p90": 3.46,
+    "capped_nodes": 35,
+    "cycle_edges_dropped": 1
+  },
+  "params": {
+    "COVER_MIN": 1.8,
+    "SLOPE_MIN": 0.003,
+    "DEPTH_CAP": 8
+  },
+  "bbox_local": [
+    -18592,
+    -18474,
+    15225,
+    14024
+  ],
+  "overview": {
+    "file": "overview.bin",
+    "y": 20,
+    "by_type": {
+      "U": [
+        0,
+        41643
+      ],
+      "EU": [
+        41643,
+        12498
+      ],
+      "EP": [
+        54141,
+        19519
+      ]
+    }
+  },
+  "sources": [
+    {
+      "name": "MEL, réseau d'assainissement gravitaire (annexe PLUi)",
+      "url": "https://data.lillemetropole.fr/",
+      "licence": "Licence Ouverte 2.0"
+    },
+    {
+      "name": "IGN, RGE ALTI (altitude du sol)",
+      "url": "https://geoservices.ign.fr/rgealti",
+      "licence": "Licence Ouverte 2.0"
+    },
+    {
+      "name": "IGN, BD TOPO (bâtiments)",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "licence": "Licence Ouverte 2.0"
+    },
+    {
+      "name": "Panoramax, photo MEL",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=9e1eca8f-410f-41f1-a51a-a751fa10d788",
+      "licence": "Licence Ouverte 2.0"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "photo": {
+    "file": "scene/ballon.jpg",
+    "panoramax_id": "9e1eca8f-410f-41f1-a51a-a751fa10d788",
+    "collection": "7318001f-6a7a-4584-bf72-46eeccca9204",
+    "url": "https://api.panoramax.xyz/#focus=pic&pic=9e1eca8f-410f-41f1-a51a-a751fa10d788",
+    "lon": 3.076146,
+    "lat": 50.641674,
+    "azimuth_deg": 96,
+    "pitch_deg": -12.247,
+    "roll_deg": 0.301,
+    "size_px": [
+      2448,
+      2048
+    ],
+    "datetime": "2021-10-30T10:22:37Z",
+    "horizontal_accuracy_m": 2,
+    "credit": "Photo : Métropole Européenne de Lille, via Panoramax, Licence Ouverte 2.0 (Etalab)",
+    "address": "Rue du Ballon, 59800 Lille",
+    "cover_px_approx": [
+      1200,
+      1860
+    ],
+    "note": "cover_px_approx is a rough manual reading on the 2448x2048 image; refine before use"
+  },
+  "camera": {
+    "x": 1395.52,
+    "z": -1527.7,
+    "y_ground": 21.12,
+    "height": 2.3,
+    "azimuth_deg": 96,
+    "pitch_deg": -12.247,
+    "roll_deg": 0.301,
+    "vfov_deg": 64
+  },
+  "regard": {
+    "x": 1400.34,
+    "z": -1526.59,
+    "g": 21.09,
+    "inv": 19.29,
+    "depth": 1.8,
+    "dist_to_photo_m": 4.95,
+    "type": "U",
+    "tile": "2_-4"
+  },
+  "pipes_from_regard": [
+    "13582877"
+  ]
+}

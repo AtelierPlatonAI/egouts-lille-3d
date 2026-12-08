@@ -1,0 +1,1 @@
+three@0.187.0 (npm), unmodified build files and addons (controls/OrbitControls, postprocessing/*, shaders/*). MIT licence, see LICENSE.
