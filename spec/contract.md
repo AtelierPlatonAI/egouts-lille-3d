@@ -127,9 +127,14 @@ Storyboard v2 (decided with Thomas on 2026-12-08):
 - S1 0 to 4 s: the photo full bleed (4:5 crop, cover in the lower third), slow push-in.
   Caption: "Lille, rue du Ballon. Une plaque d'égout." Small credit line for the photo.
   At 2 s a thin ring draws around the cover. Tag: "Regard du réseau unitaire (données MEL)".
-- S2 4 to 9 s: crossfade from the photo to the SAME street in 3D (section 8: IGN surface model + aerial
-  photo + building volumes) from the photo viewpoint, then the camera rises smoothly to drone height
-  (10 to 15 m) looking down at the cover. Caption: "La même rue, en 3D (données IGN)".
+- S2 4 to 9 s: THE LINK PHOTO TO 3D (Thomas: without a clear link nobody understands). Camera mapping:
+  the photo is projected onto the 3D street (surface model + buildings) from its calibrated pose
+  (`street/photo_pose.json`), so the first 3D frame looks exactly like the photo. The camera then moves
+  slightly (parallax: trees and curbs gain volume while the photo stays glued to them), then rises smoothly to
+  drone height (10 to 15 m) while the projected photo crossfades to the aerial photo texture. The cover ring
+  stays on the cover through the whole transition. Once up, a small floating frame of the photo stays at the
+  shooting point with thin frustum lines to the cover, so the viewer sees where the photo was taken.
+  Caption: "La même rue, en 3D (données IGN)".
 - S3 9 to 13 s: push towards the cover; the cover (textured disc, section 8) lifts about 0.3 m and slides
   aside, revealing the shaft. Caption: "On ouvre."
 - S4 13 to 20 s: the camera goes down the shaft; the street ground turns to glass; the two pipes leaving the
@@ -156,6 +161,13 @@ Files:
 - `street/ballon_height.bin`: Float32 little-endian, row-major, row 0 = north edge, already offset
   (world y), nodata filled by nearest valid value. `ballon_height_lite.bin` the same at 1 m.
 - `street/ballon_ortho.jpg`: aerial photo of exactly the same square, north up, about 2048 px, quality 85.
+- `street/photo_pose.json`: calibrated pose of the Panoramax camera in world coordinates:
+  `{ "position": [x, y, z], "yaw_deg", "pitch_deg", "roll_deg", "vfov_deg", "k1", "k2" (radial distortion,
+  normalized by the half-diagonal), "image_size": [2448, 2048], "control_points": [{"name", "px": [u, v],
+  "world": [x, y, z]}...], "rms_px": reprojection error }`. Solved from at least 6 correspondences between the
+  photo and the aerial photo plus surface model (cover center, ends of white road marks, curb corners, tree
+  trunks), e.g. with OpenCV solvePnP and a distortion term. Target rms under 15 px. Also
+  `street/photo_undistorted.jpg` if distortion is significant, used for the projection.
 - `street/cover.jpg`: the cover seen from above, square 512 px, rectified from the Panoramax photo
   (ellipse stretched to a circle, rough is fine), with a transparent-looking dark rim (no alpha needed).
 Rendering: a displaced plane textured with the ortho, unlit or softly lit, slightly desaturated and darkened
