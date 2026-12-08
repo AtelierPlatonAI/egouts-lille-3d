@@ -1,0 +1,222 @@
+{
+  "position": [
+    1395.32,
+    25.22,
+    -1527.7
+  ],
+  "yaw_deg": 103.77,
+  "pitch_deg": 12.11,
+  "roll_deg": 0.04,
+  "vfov_deg": 70.17,
+  "k1": 0.0,
+  "k2": 0.0,
+  "image_size": [
+    2448,
+    2048
+  ],
+  "f_px": 1457.8,
+  "rotation": [
+    [
+      -0.237818,
+      -0.000658,
+      0.971309
+    ],
+    [
+      0.203918,
+      -0.977747,
+      0.049266
+    ],
+    [
+      0.949663,
+      0.209784,
+      0.23266
+    ]
+  ],
+  "convention": "world x east, y up, z south; yaw = azimuth clockwise from north; pitch > 0 looks up; roll > 0 = right side down; rotation rows = camera right, down, forward in world axes (p_camera = rotation @ (p_world - position)); pinhole centered, f_px square pixels; k1, k2: d_dist = d * (1 + k1 r^2 + k2 r^4), r = |d| / half diagonal (px), d on the ideal image",
+  "control_points": [
+    {
+      "name": "cover_center",
+      "px": [
+        1200.0,
+        1865.0
+      ],
+      "world": [
+        1400.2,
+        23.61,
+        -1526.59
+      ]
+    },
+    {
+      "name": "dash1_near_end",
+      "px": [
+        1078.0,
+        1420.0
+      ],
+      "world": [
+        1416.7,
+        24.05,
+        -1524.51
+      ]
+    },
+    {
+      "name": "dash1_far_end",
+      "px": [
+        1091.5,
+        1407.5
+      ],
+      "world": [
+        1419.55,
+        24.11,
+        -1524.0
+      ]
+    },
+    {
+      "name": "dash2_near_end",
+      "px": [
+        1093.5,
+        1401.5
+      ],
+      "world": [
+        1420.94,
+        24.15,
+        -1523.66
+      ]
+    },
+    {
+      "name": "dash2_far_end",
+      "px": [
+        1106.0,
+        1392.0
+      ],
+      "world": [
+        1423.87,
+        24.29,
+        -1523.05
+      ]
+    },
+    {
+      "name": "dash3_near_end",
+      "px": [
+        1107.0,
+        1388.0
+      ],
+      "world": [
+        1425.2,
+        24.23,
+        -1522.75
+      ]
+    },
+    {
+      "name": "dash3_far_end",
+      "px": [
+        1115.0,
+        1381.0
+      ],
+      "world": [
+        1428.2,
+        24.29,
+        -1522.12
+      ]
+    },
+    {
+      "name": "crossing_bar3_center",
+      "px": [
+        1007.0,
+        1371.5
+      ],
+      "world": [
+        1431.05,
+        24.27,
+        -1524.29
+      ]
+    },
+    {
+      "name": "crossing_bar4_center",
+      "px": [
+        1063.0,
+        1371.5
+      ],
+      "world": [
+        1430.7,
+        24.31,
+        -1523.01
+      ]
+    },
+    {
+      "name": "crossing_bar5_center",
+      "px": [
+        1124.0,
+        1371.0
+      ],
+      "world": [
+        1430.5,
+        24.4,
+        -1521.77
+      ]
+    },
+    {
+      "name": "crossing_bar7_center",
+      "px": [
+        1226.0,
+        1377.0
+      ],
+      "world": [
+        1429.9,
+        24.41,
+        -1519.19
+      ]
+    }
+  ],
+  "rms_px": 5.33,
+  "check_points_not_in_fit": [
+    {
+      "name": "tree_center_top",
+      "px": [
+        1075.0,
+        628.0
+      ],
+      "world": [
+        1459.0,
+        55.63,
+        -1518.79
+      ],
+      "offset_px": [
+        11,
+        51
+      ]
+    },
+    {
+      "name": "tree_small_top",
+      "px": [
+        1460.0,
+        952.0
+      ],
+      "world": [
+        1479.0,
+        47.61,
+        -1492.79
+      ],
+      "offset_px": [
+        -15,
+        23
+      ]
+    },
+    {
+      "name": "tree_dark_top",
+      "px": [
+        1830.0,
+        968.0
+      ],
+      "world": [
+        1466.0,
+        44.62,
+        -1475.39
+      ],
+      "offset_px": [
+        -12,
+        21
+      ]
+    }
+  ],
+  "gps_offset_m": 0.2
+}

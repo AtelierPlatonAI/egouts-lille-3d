@@ -2,3 +2,5 @@ numpy
 pyproj
 pytest
 pillow
+opencv-python-headless
+scipy

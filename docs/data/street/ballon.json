@@ -1,0 +1,45 @@
+{
+  "center": [
+    1400.2,
+    -1526.59
+  ],
+  "size_m": 300.0,
+  "res_m": 0.5,
+  "grid": [
+    600,
+    600
+  ],
+  "height_file": "ballon_height.bin",
+  "ortho_file": "ballon_ortho.jpg",
+  "height_lite_file": "ballon_height_lite.bin",
+  "grid_lite": [
+    300,
+    300
+  ],
+  "res_lite_m": 1.0,
+  "y_offset": 0.098,
+  "cover": {
+    "file": "cover.jpg",
+    "diameter_m": 0.8,
+    "x": 1400.2,
+    "z": -1526.59,
+    "y": 23.61
+  },
+  "sources": [
+    {
+      "name": "IGN, modele numerique de surface (MNS), 0,5 m",
+      "url": "https://geoservices.ign.fr/lidarhd",
+      "licence": "Licence Ouverte 2.0"
+    },
+    {
+      "name": "IGN, orthophotographie (ORTHOIMAGERY.ORTHOPHOTOS)",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "licence": "Licence Ouverte 2.0"
+    },
+    {
+      "name": "Photo Panoramax, Metropole Europeenne de Lille (plaque d'egout)",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=9e1eca8f-410f-41f1-a51a-a751fa10d788",
+      "licence": "Licence Ouverte 2.0"
+    }
+  ]
+}
