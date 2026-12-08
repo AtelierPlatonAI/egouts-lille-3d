@@ -118,22 +118,46 @@ Night X-ray of the city. Calm, precise, engineering-grade, beautiful.
 - UI chrome: dark translucent panels `rgba(10,16,28,0.72)` with `backdrop-filter: blur(10px)`, 1 px border
   `rgba(220,230,242,0.12)`, radius 14 px, legend chips with the three type colors.
 
-## 7. Video (video/), 1080x1350 (4:5), 30 fps, about 40 s, French captions
+## 7. Video (video/), 1080x1350 (4:5), 30 fps, about 45 s, French captions
 Rendered from the app in `?video=1` mode by a headless Chrome capture script (Playwright or Puppeteer),
 frames at 2160x2700 then downscaled with ffmpeg lanczos to 1080x1350, H.264 yuv420p, crf 18, plus a web
 version crf 27. Rules: slow camera with ease in/out, no shake, wide shot at each change of scale, every
 label readable at least 2.5 s, labels never on top of the subject, no meaningless moving lines.
-Storyboard:
-- S1 0 to 4.5 s: the photo full bleed (4:5 crop centered so the cover sits in the lower third), slow push-in.
+Storyboard v2 (decided with Thomas on 2026-12-08):
+- S1 0 to 4 s: the photo full bleed (4:5 crop, cover in the lower third), slow push-in.
   Caption: "Lille, rue du Ballon. Une plaque d'égout." Small credit line for the photo.
-- S2 4.5 to 8 s: a thin ring draws around the cover. Tag: "Regard du réseau unitaire" and
-  "à 4,9 m du point de prise de vue, données MEL".
-- S3 8 to 12 s: crossfade from the photo to the 3D view from the same viewpoint (camera at the photo position,
-  same azimuth, pitch and FOV). Ground turns to glass, the pipe appears under the cover, the shaft draws down,
-  label "≈ X,X m sous la chaussée (estimé)".
-- S4 12 to 22 s: camera goes slowly below ground and orbits about 60 deg around the manhole: the pipes leaving
-  it, flow dashes, 3 or 4 neighbor manholes with their depth. Caption: "Ce qui part de cette plaque".
-- S5 22 to 34 s: zoom out in steps: the street, the district (500 m), Lille (5 km), the whole MEL (35 km),
-  overview lines. Caption with counters: "202 537 tronçons", "X km de réseau", legend of the 3 colors.
-- S6 34 to 40 s: end card over the glowing network: "Profondeur estimée (altitude IGN + pente minimale),
-  écart moyen mesuré : X m. Ne remplace pas la DT-DICT." Sources line and the site URL.
+  At 2 s a thin ring draws around the cover. Tag: "Regard du réseau unitaire (données MEL)".
+- S2 4 to 9 s: crossfade from the photo to the SAME street in 3D (section 8: IGN surface model + aerial
+  photo + building volumes) from the photo viewpoint, then the camera rises smoothly to drone height
+  (10 to 15 m) looking down at the cover. Caption: "La même rue, en 3D (données IGN)".
+- S3 9 to 13 s: push towards the cover; the cover (textured disc, section 8) lifts about 0.3 m and slides
+  aside, revealing the shaft. Caption: "On ouvre."
+- S4 13 to 20 s: the camera goes down the shaft; the street ground turns to glass; the two pipes leaving the
+  manhole appear as glass tubes with flow dashes. Label on the shaft: "≈ 1,5 m sous la chaussée (estimé)".
+  Do not invent a realistic sewer interior: no bricks, no water texture, the pipe stays the stylized tube.
+- S5 20 to 36 s: "both together": the camera rises back through the glass ground, the 3D street stays visible
+  but fades to a faint ghost, the network of the street lights up, then the camera zooms out in steps:
+  the district (500 m), Lille (5 km), the whole MEL (35 km) with overview lines. Captions with counters:
+  "202 530 tronçons", "5 144 km de réseau", legend of the 3 colors.
+- S6 36 to 45 s: end card over the glowing network: "Profondeur estimée (altitude IGN + pente minimale).
+  Écart moyen mesuré ailleurs : ≈ 0,8 m. Ne remplace pas la DT-DICT." Sources line and the site URL
+  https://atelierplatonai.github.io/egouts-lille-3d/
+
+## 8. Street in 3D around the hero manhole (docs/data/street/), only for the rue du Ballon example
+Sources (open, Licence Ouverte 2.0): IGN surface model `ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES.MNS`
+(WMS BIL float32 like section 1, 0.5 m pixels, nodata -9999; tested at rue du Ballon: trees, curbs, roundabout
+visible) and IGN aerial photo `ORTHOIMAGERY.ORTHOPHOTOS` (WMS jpeg, 0.15 to 0.2 m pixels).
+Files:
+- `street/ballon.json`: `{ "center": [x, z] (world, = hero manhole), "size_m": 300, "res_m": 0.5,
+   "grid": [nx, nz], "height_file": "ballon_height.bin", "ortho_file": "ballon_ortho.jpg",
+   "height_lite_file": "ballon_height_lite.bin", "grid_lite": [..], "res_lite_m": 1.0,
+   "y_offset": dy applied so that the surface at the manhole equals its DEM ground g,
+   "cover": {"file": "cover.jpg", "diameter_m": 0.8, "x", "z", "y"}, "sources": [...] }`
+- `street/ballon_height.bin`: Float32 little-endian, row-major, row 0 = north edge, already offset
+  (world y), nodata filled by nearest valid value. `ballon_height_lite.bin` the same at 1 m.
+- `street/ballon_ortho.jpg`: aerial photo of exactly the same square, north up, about 2048 px, quality 85.
+- `street/cover.jpg`: the cover seen from above, square 512 px, rectified from the Panoramax photo
+  (ellipse stretched to a circle, rough is fine), with a transparent-looking dark rim (no alpha needed).
+Rendering: a displaced plane textured with the ortho, unlit or softly lit, slightly desaturated and darkened
+to sit in the night palette; building volumes from BD TOPO on top as in section 6. The street surface hides
+the pipes until it turns to glass.
