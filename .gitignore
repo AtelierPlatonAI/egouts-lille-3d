@@ -1,0 +1,7 @@
+data/raw/
+.venv/
+node_modules/
+video/frames/
+video/out/
+__pycache__/
+.worktrees/
