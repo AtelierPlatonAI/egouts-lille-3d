@@ -21,6 +21,8 @@ def main():
               "bbox_local", "overview", "sources"):
         check(k in meta, f"meta.json missing {k}")
     check(meta["origin"] == [704000, 7059000] and meta["tile_size"] == 500, "origin or tile_size")
+    cap = float(meta["params"]["DEPTH_CAP"])
+    cover = float(meta["params"]["COVER_MIN"])
 
     # overview
     ov = DATA / "overview.bin"
@@ -60,7 +62,7 @@ def main():
             depths.append(d)
             if not capped and inv > g - 0.5 + 1e-6:
                 node_bad += 1
-            if not (0.5 - 1e-6 <= d <= 8.0 + 1e-6):
+            if not (max(0.5, cover) - 1e-6 <= d <= cap + 1e-6):
                 node_bad += 1
         for p in t["pipes"]:
             n_pipes += 1
@@ -88,7 +90,7 @@ def main():
     check(sc["regard"]["dist_to_photo_m"] < 8, "regard too far from the photo point")
     check(sc["regard"]["type"] == "U", "regard is not type U")
     check(len(sc["pipes_from_regard"]) >= 1, "no pipes from regard")
-    check(0.5 <= sc["regard"]["depth"] <= 8.0, "regard depth")
+    check(max(0.5, cover) - 1e-6 <= sc["regard"]["depth"] <= cap + 1e-6, "regard depth")
     val = json.loads((DATA / "validation.json").read_text())
     for k in ("site", "n", "mae_m", "median_abs_err_m", "p90_abs_err_m", "bias_m", "note"):
         check(k in val, f"validation.json missing {k}")

@@ -5,7 +5,12 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from depth import estimate_inverts  # noqa: E402
+from depth import estimate_inverts as _estimate  # noqa: E402
+
+
+def estimate_inverts(pipes, ground_fn, cover_min=1.8, slope_min=0.003, depth_cap=8.0):
+    """Tests use fixed explicit parameters, independent of the calibrated defaults of depth.py."""
+    return _estimate(pipes, ground_fn, cover_min, slope_min, depth_cap)
 
 
 def flat(h=100.0):

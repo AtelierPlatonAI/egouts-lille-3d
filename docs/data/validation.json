@@ -1,11 +1,52 @@
 {
  "site": "Saint-Quentin-en-Yvelines (eaux pluviales)",
- "n": 53853,
- "mae_m": 1.29,
- "median_abs_err_m": 0.72,
- "p90_abs_err_m": 3.51,
- "bias_m": 0.72,
- "note": "Estimated depth (IGN RGE ALTI + minimum slope, digitizing order as flow direction) versus published depth at 53853 pipe ends of 67811 storm pipes (true depth kept between 0.3 and 15.0 m). bias = estimate minus truth. A constant guess at the median true depth (1.8 m) gives a mean absolute error of 0.78 m. Digitizing order matches the published flow direction (zamont above zaval) for 96 % of pipes with a slope above 0.1 m. Median DEM minus published ground altitude at upstream ends: 0.12 m. Capped nodes: 2020, cycle edges dropped: 200. Source: opendata.sqy.fr, dataset reseau-ep-sqy.",
- "reference_mae_constant_m": 0.78,
- "digitizing_order_matches_flow_pct": 96.0
+ "split": "west half (calibration, 33906 pipes) and east half (test, 33905 pipes), cut at Lambert-93 x = 627691 m, the median of pipe end points; pipe assigned by midpoint",
+ "params": {
+  "cover_min": 1.5,
+  "slope_min": 0.003,
+  "depth_cap": 3.0
+ },
+ "n_test": 31642,
+ "n": 31642,
+ "mae_m": 0.79,
+ "median_abs_err_m": 0.54,
+ "p90_abs_err_m": 1.7,
+ "bias_m": -0.1,
+ "reference_mae_constant_m": 0.77,
+ "reference_constant_depth_m": 1.9,
+ "reference_median_abs_err_m": 0.53,
+ "reference_p90_abs_err_m": 1.58,
+ "digitizing_order_matches_flow_pct": 96.0,
+ "west_top_triplets": [
+  {
+   "cover_min": 1.5,
+   "slope_min": 0.003,
+   "depth_cap": 3.0,
+   "west_mae_m": 0.813,
+   "west_bias_m": -0.16
+  },
+  {
+   "cover_min": 1.8,
+   "slope_min": 0.0,
+   "depth_cap": 3.0,
+   "west_mae_m": 0.814,
+   "west_bias_m": -0.03
+  },
+  {
+   "cover_min": 1.8,
+   "slope_min": 0.001,
+   "depth_cap": 3.0,
+   "west_mae_m": 0.816,
+   "west_bias_m": -0.0
+  },
+  {
+   "cover_min": 1.5,
+   "slope_min": 0.002,
+   "depth_cap": 3.0,
+   "west_mae_m": 0.816,
+   "west_bias_m": -0.21
+  }
+ ],
+ "decision": "apply",
+ "note": "Calibration on the west half of Saint-Quentin-en-Yvelines storm pipes (grid search of cover_min, slope_min, depth_cap minimizing mean absolute error of depth at pipe ends), measured on the east half never seen during the search (31642 pipe ends). Estimate = IGN RGE ALTI ground minus an invert built from a minimum cover and a minimum slope, flow direction taken from digitizing order. bias = estimate minus truth. A constant guess (median true depth of the west half, 1.90 m) gives a mean absolute error of 0.77 m on the east half, against 0.79 m for the method: the method is not better than a constant on average; it is about equal and, unlike a constant, follows the terrain and the flow topology (not validated beyond depth at pipe ends). Digitizing order matches the published flow direction for 96 % of SQY pipes. The best depth cap is the lowest value of the grid (3 m), so storm sewers of SQY are shallow and a lower cap may fit even better; on the MEL the cap flags nodes where a lift station is likely. True depths kept between 0.3 and 15.0 m. Storm sewers of one suburban area: the error on Lille combined and sanitary sewers is unknown."
 }

@@ -101,7 +101,7 @@ def topological_order(n_nodes, edges):
     return order, dropped
 
 
-def estimate_inverts(pipes, ground_fn, cover_min=1.8, slope_min=0.003, depth_cap=8.0):
+def estimate_inverts(pipes, ground_fn, cover_min=1.5, slope_min=0.003, depth_cap=3.0):
     """Estimate invert altitudes.
 
     pipes: list of (n, 2) arrays of planar coordinates in meters, first vertex upstream.

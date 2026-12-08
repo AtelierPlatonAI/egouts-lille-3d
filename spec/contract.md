@@ -36,15 +36,17 @@ Never use the em dash or en dash characters anywhere (text, captions, comments).
   (first vertex upstream). Checked on central Lille: where terrain differs by more than 0.3 m between
   ends, 1156 pipes go downhill and 480 uphill, so this is an assumption, said as such.
 - `g(n)` = ground altitude at node (bilinear on the DEM).
-- Parameters: `COVER_MIN = 1.8` m (invert at least 1.8 m below ground), `SLOPE_MIN = 0.003` m/m,
-  `DEPTH_CAP = 8.0` m.
+- Parameters: `COVER_MIN = 1.5` m (invert at least 1.5 m below ground), `SLOPE_MIN = 0.003` m/m,
+  `DEPTH_CAP = 3.0` m. Chosen by grid search on the west half of Saint-Quentin-en-Yvelines storm pipes
+  (tools/calibrate_sqy.py) and measured on the east half never seen during the search; the published error
+  is the east half error, next to a constant-depth reference.
 - Invert `inv(n)`: process nodes in topological order (break cycles by dropping DFS back edges, count them):
   `inv(n) = min(g(n) - COVER_MIN, min over incoming pipes p from u: inv(u) - SLOPE_MIN * length(p))`,
   then if `g(n) - inv(n) > DEPTH_CAP`: `inv(n) = g(n) - DEPTH_CAP` and flag the node `capped`
   (a lift station is likely there). Depth `d(n) = g(n) - inv(n)`.
 - Pipe interior vertices: invert interpolated linearly along cumulative length between its two end nodes;
   ground sampled at each vertex.
-- Validation (tools/validate_sqy.py): run the same function on Saint-Quentin-en-Yvelines storm pipes,
+- Validation (tools/calibrate_sqy.py, data loading in tools/validate_sqy.py): run the same function on Saint-Quentin-en-Yvelines storm pipes,
   which publish true depth at both ends (`profamon`, `profaval`), report mean absolute error and
   percentiles in `docs/data/validation.json`. The app and the video quote that error.
 
@@ -54,7 +56,7 @@ Never use the em dash or en dash characters anywhere (text, captions, comments).
      "counts": {"pipes": n, "nodes": n, "by_type": {"U": n, "EU": n, "EP": n}},
      "length_km": {"total": x, "U": x, "EU": x, "EP": x},
      "depth_stats": {"median": x, "p90": x, "capped_nodes": n, "cycle_edges_dropped": n},
-     "params": {"COVER_MIN": 1.8, "SLOPE_MIN": 0.003, "DEPTH_CAP": 8.0},
+     "params": {"COVER_MIN": 1.5, "SLOPE_MIN": 0.003, "DEPTH_CAP": 3.0},
      "bbox_local": [xmin, zmin, xmax, zmax],
      "overview": {"file": "overview.bin", "y": 20, "by_type": {"U": [offset_segments, count_segments], "EU": [..], "EP": [..]}},
      "sources": [{"name": ..., "url": ..., "licence": ...}] }`
