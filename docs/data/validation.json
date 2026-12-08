@@ -1,0 +1,11 @@
+{
+ "site": "Saint-Quentin-en-Yvelines (eaux pluviales)",
+ "n": 53853,
+ "mae_m": 1.29,
+ "median_abs_err_m": 0.72,
+ "p90_abs_err_m": 3.51,
+ "bias_m": 0.72,
+ "note": "Estimated depth (IGN RGE ALTI + minimum slope, digitizing order as flow direction) versus published depth at 53853 pipe ends of 67811 storm pipes (true depth kept between 0.3 and 15.0 m). bias = estimate minus truth. A constant guess at the median true depth (1.8 m) gives a mean absolute error of 0.78 m. Digitizing order matches the published flow direction (zamont above zaval) for 96 % of pipes with a slope above 0.1 m. Median DEM minus published ground altitude at upstream ends: 0.12 m. Capped nodes: 2020, cycle edges dropped: 200. Source: opendata.sqy.fr, dataset reseau-ep-sqy.",
+ "reference_mae_constant_m": 0.78,
+ "digitizing_order_matches_flow_pct": 96.0
+}
