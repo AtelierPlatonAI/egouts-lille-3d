@@ -1,0 +1,13 @@
+{
+  "name": "egouts-lille-3d-video",
+  "private": true,
+  "type": "module",
+  "description": "Headless capture of the app in video mode (?video=1) and encoding to MP4.",
+  "scripts": {
+    "preview": "bash render.sh --preview",
+    "render": "bash render.sh"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

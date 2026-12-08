@@ -287,6 +287,27 @@ async function main() {
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
   };
 
+  // 3D street of the example (street.js, loaded on demand): aerial photo on the IGN surface
+  // model, faded with the distance to the manhole; toggle "Rue en 3D".
+  let street = null;
+  let streetLoad = null;
+  let streetAt = null;
+  let streetOn = true;
+  let streetFade = 0;
+  const STREET_ALPHA = 0.6;
+  function loadStreet() {
+    streetLoad = streetLoad || import('./street.js')
+      .then((m) => m.createStreet(viewer, { base: BASE, lite: LITE }))
+      .then((s) => {
+        s.set({ grade: 1, dim: 1, cover: { show: 1, lift: 0, slide: 0, open: 0 } });
+        viewer.setLayerOpacity('street', 0);
+        street = s;
+      })
+      .catch(() => { streetLoad = null; });
+    return streetLoad;
+  }
+  handlers.onStreetToggle = (on) => { streetOn = on; };
+
   let heroScene = null;
   handlers.onExample = async () => {
     ui.setBusy('example', true);
@@ -303,6 +324,8 @@ async function main() {
       label: 'Point de vue de la photo', kind: 'photo', dist: 110, heading: sc.camera.azimuth_deg + 30, pitch: -36,
     });
     if (!ok) return;
+    streetAt = { x: sc.regard.x, z: sc.regard.z };
+    loadStreet();
     const m = network.nearest(sc.regard.x, sc.regard.z, 3);
     if (m) {
       select(m, {
@@ -394,6 +417,13 @@ async function main() {
     buildings.setOpacity(1 - smooth(d, 1000, 2600));
     marker.setOpacity({ all: 1 - smooth(d, 900, 2200), pipes: det });
     viewer.setOverviewParams({ opacity: (LITE ? 0.7 : 1) * (0.38 + 0.24 * smooth(d, 400, 6000)), hole: det });
+    if (street) {
+      const t = viewer.state.target;
+      const near = (1 - smooth(Math.hypot(t.x - streetAt.x, t.z - streetAt.z), 90, 200)) * (1 - smooth(d, 300, 750));
+      streetFade += ((streetOn ? near : 0) - streetFade) * Math.min(1, dt * 4);
+      viewer.setLayerOpacity('street', STREET_ALPHA * streetFade);
+      ui.showStreetToggle(near > 0.3);
+    }
 
     ui.updateScale(shared.uMpp.value, viewer.state.heading);
     viewer.render();

@@ -125,7 +125,13 @@ export class UI {
     this.$('example').addEventListener('click', () => this.h.onExample());
     this.$('about-btn').addEventListener('click', () => this.openAbout());
     this.$('compass').addEventListener('click', () => this.h.onNorth && this.h.onNorth());
-    for (const chip of document.querySelectorAll('.chip')) {
+    this.$('street-toggle').addEventListener('click', (e) => {
+      const b = e.currentTarget;
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      this.h.onStreetToggle(on);
+    });
+    for (const chip of document.querySelectorAll('.chip[data-type]')) {
       chip.addEventListener('click', () => {
         const on = chip.getAttribute('aria-pressed') !== 'true';
         chip.setAttribute('aria-pressed', String(on));
@@ -160,6 +166,13 @@ export class UI {
     this.toastEl.classList.add('show');
     clearTimeout(this.toastTimer);
     this.toastTimer = setTimeout(() => this.toastEl.classList.remove('show'), ms);
+  }
+
+  /** Shows the "Rue en 3D" toggle while the 3D street of the example is near. */
+  showStreetToggle(on) {
+    const b = this.$('street-toggle');
+    if (b.hidden === !on) return;
+    b.hidden = !on;
   }
 
   setBusy(id, on) {
@@ -352,6 +365,7 @@ export class UI {
       <p>Aucun cookie, aucun traceur. Votre position reste dans votre navigateur. L'adresse tapée part vers la Base Adresse Nationale, la zone affichée vers l'IGN (bâtiments).</p>
       <div class="about-foot">
         <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">Code source sur GitHub</a>
+        <a href="media/egouts-lille.mp4" target="_blank" rel="noopener">Voir la vidéo</a>
         <span>${dateStr ? `Données du ${escapeHtml(dateStr)}` : ''}</span>
       </div>
     </div>`;
